@@ -1,0 +1,184 @@
+{
+  "titel": "Nachbarschaftshilfe Preungesheim",
+  "verein": "Nachbarschaftshilfe Frankfurter Norden e.V. (in Gründung)",
+  "stadtteil": "Preungesheim",
+  "telefon": "",
+  "entlastungsbetrag": 131,
+  "hoechstsatzEntlastung": 25,
+  "hoechstsatzBetreuung": 30,
+  "ehrenamtspauschale": 960,
+  "uebungsleiterpauschale": 3300,
+  "fuehrungszeugnisGebuehr": 13,
+  "listen": {
+    "tasks": [
+      "Einkaufen",
+      "Arztbegleitung",
+      "Spaziergang",
+      "Behördengang",
+      "Gesellschaft und Vorlesen",
+      "Fahrdienst",
+      "Kleine Hilfe im Haushalt",
+      "Hilfe mit Handy oder Post",
+      "Kleine Handwerksarbeiten"
+    ],
+    "notes": [
+      "Rollator",
+      "Rollstuhl",
+      "Hund im Haushalt",
+      "Hört schlecht",
+      "Sieht schlecht",
+      "Vorher anrufen",
+      "Allein lebend"
+    ],
+    "via": [
+      "Eigener Anruf",
+      "Angehörige",
+      "Ehrenamtlicher Sozialer Dienst",
+      "Kirchengemeinde",
+      "Quartiersmanagement",
+      "Flyer",
+      "Ortsbeirat"
+    ],
+    "days": [
+      "Mo vormittags",
+      "Mo nachmittags",
+      "Di vormittags",
+      "Di nachmittags",
+      "Mi vormittags",
+      "Mi nachmittags",
+      "Do vormittags",
+      "Do nachmittags",
+      "Fr vormittags",
+      "Fr nachmittags",
+      "Wochenende"
+    ],
+    "guideHs": [
+      "Vorstellen: Name, Verein, ehrenamtlich und kostenlos",
+      "Was wird gebraucht, wann und wie oft?",
+      "Straße prüfen: liegt sie in Preungesheim?",
+      "Rollstuhl oder Rollator? Etage und Aufzug erfragen",
+      "Bei Handwerk: nur kleine Arbeiten, Material klären, Vermieter fragen",
+      "Besonderheiten erfragen (Haustiere, Hören, Sehen)",
+      "Erklären: Rückruf, sobald jemand zugesagt hat",
+      "Einwilligungsformular ankündigen (bringt die helfende Person mit)",
+      "Notfälle: bei akuter Gefahr 112, Pflege über den Pflegedienst"
+    ],
+    "hw": [
+      "Wände streichen",
+      "Bilder und Regale anbringen",
+      "Möbel aufbauen",
+      "Kleine Reparaturen (Dichtung, Scharnier, Griff)",
+      "Glühbirne oder Lampenschirm wechseln",
+      "Gardinen aufhängen",
+      "Rauchmelder montieren"
+    ],
+    "exp": [
+      "Pflege oder Betreuung in der Familie",
+      "Beruf im Sozial- oder Gesundheitsbereich",
+      "Anderes Ehrenamt",
+      "Keine Vorerfahrung"
+    ],
+    "mob": [
+      "Zu Fuß",
+      "Fahrrad",
+      "Bus und Bahn",
+      "Eigenes Auto"
+    ],
+    "guideHe": [
+      "Motivation und Erfahrung erfragen",
+      "Zeitfenster und Tätigkeiten festhalten",
+      "Erweitertes Führungszeugnis erklären und Einsichtnahme notieren",
+      "Versicherung und Aufwandsentschädigung erklären",
+      "Schweigepflicht und Datenschutz besprechen",
+      "Zum nächsten Helfendentreffen einladen"
+    ]
+  },
+  "auswahl": {
+    "haeufigkeit": [
+      "Einmalig",
+      "Wöchentlich",
+      "Alle zwei Wochen",
+      "Monatlich"
+    ],
+    "material": [
+      "Vorhanden",
+      "Wird von der hilfesuchenden Person gekauft",
+      "Helfende besorgen, Kosten werden erstattet"
+    ],
+    "etage": [
+      "Erdgeschoss",
+      "Hochparterre (einige Stufen)",
+      "1. Stock",
+      "2. Stock",
+      "3. Stock",
+      "4. Stock",
+      "5. Stock oder höher"
+    ],
+    "aufzug": [
+      "Aufzug vorhanden",
+      "Kein Aufzug",
+      "Aufzug oft defekt"
+    ],
+    "abrechnung": [
+      "Noch klären",
+      "Möglich",
+      "Nicht möglich"
+    ],
+    "beruf": [
+      "Berufstätig in Vollzeit",
+      "Berufstätig in Teilzeit",
+      "Selbstständig",
+      "In Ausbildung oder Studium",
+      "In Rente oder Pension",
+      "Arbeitssuchend",
+      "In Elternzeit oder Familienarbeit",
+      "Sonstiges"
+    ],
+    "einsaetzeProMonat": [
+      "1–2 Einsätze",
+      "3–4 Einsätze",
+      "5 oder mehr",
+      "Nur bei Bedarf"
+    ],
+    "handwerkErfahrung": [
+      "Geübte Heimwerkerin oder geübter Heimwerker",
+      "Gelernte Handwerkerin oder gelernter Handwerker",
+      "Handwerkerin oder Handwerker im Ruhestand"
+    ],
+    "fzStand": [
+      "Erklärt, noch nicht beantragt",
+      "Aufforderungsschreiben des Vereins ausgehändigt",
+      "Bescheinigung zur Gebührenbefreiung ausgehändigt",
+      "Beim Bürgeramt beantragt",
+      "Eingesehen, keine relevanten Eintragungen"
+    ],
+    "fzGebuehr": [
+      "Noch offen",
+      "Gebührenbefreit (Bescheinigung lag beim Antrag vor)",
+      "Selbst bezahlt",
+      "Vom Verein erstattet"
+    ],
+    "steuer": [
+      "Noch nicht besprochen",
+      "War bekannt",
+      "War nicht bekannt, jetzt erklärt",
+      "Nicht relevant"
+    ],
+    "entschaedigung": [
+      "Noch offen",
+      "Ja",
+      "Nein, ehrenamtlich ohne Entschädigung"
+    ],
+    "kontaktweg": [
+      "Anruf",
+      "SMS",
+      "E-Mail",
+      "Messenger"
+    ],
+    "treffenTeilnahme": [
+      "Zugesagt",
+      "Vielleicht",
+      "Kann nicht, nächstes Mal"
+    ]
+  }
+}

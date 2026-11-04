@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Erstkontakt – Nachbarschaftshilfe Preungesheim</title>
+<style>
+/* Schriften lokal (SIL OFL, Lizenzen in fonts/): keine Verbindung zu Google-Servern (DSGVO) */
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/fraunces-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/fraunces-latin-700-normal.woff2") format("woff2")}
+:root{
+  --bg:#F3F6FB; --surface:#FFFFFF; --ink:#18233A; --muted:#55627A;
+  --navy:#132A4E; --blue:#1F4E91; --blue-soft:#E3EBF7;
+  --gold:#B8901E; --gold-bright:#D9B23C; --gold-soft:#FBF3DC;
+  --line:#D5DDEA; --danger:#A33A2E; --ok:#2E7D4F;
+  --on-navy:#F6F1DE;
+  --gold-text:#7A5C00; --field:#6B7A94; --on-blue:#FFFFFF;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1729; --surface:#15233C; --ink:#E8EDF6; --muted:#A3B0C6;
+    --navy:#0A1424; --blue:#7FA6E0; --blue-soft:#1C3155;
+    --gold:#E0BD52; --gold-bright:#F0CF6A; --gold-soft:#2E2A18;
+    --line:#2A3B5A; --danger:#E58B7F; --ok:#7FCB9C; --on-navy:#F6F1DE;
+    --gold-text:#E0BD52; --field:#6A82A8; --on-blue:#0D1729;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1729; --surface:#15233C; --ink:#E8EDF6; --muted:#A3B0C6;
+  --navy:#0A1424; --blue:#7FA6E0; --blue-soft:#1C3155;
+  --gold:#E0BD52; --gold-bright:#F0CF6A; --gold-soft:#2E2A18;
+  --line:#2A3B5A; --danger:#E58B7F; --ok:#7FCB9C; --on-navy:#F6F1DE;
+  --gold-text:#E0BD52; --field:#6A82A8; --on-blue:#0D1729;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+h1,h2,h3{font-family:"Fraunces",Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+
+/* Kopf */
+.masthead{background:var(--navy);color:var(--on-navy);padding:1.75rem 1.25rem 0;border-bottom:4px solid var(--gold)}
+.masthead-inner{max-width:68rem;margin:0 auto}
+.place{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.seal{width:3.25rem;height:3.25rem;border-radius:50%;border:2px solid var(--gold-bright);display:grid;place-items:center;flex:none}
+.seal svg{width:1.9rem;height:1.9rem}
+.masthead h1{font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:700;color:#fff}
+.masthead p{margin:.25rem 0 0;color:#C9D4E8;max-width:42rem}
+.tabs{display:flex;gap:.25rem;margin-top:1.5rem;overflow-x:auto;scrollbar-width:none}
+.tabs a{color:#C9D4E8;text-decoration:none;padding:.7rem 1rem;border-radius:.5rem .5rem 0 0;white-space:nowrap;font-weight:700}
+.tabs a[aria-current="page"]{background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--gold-bright)}
+.tabs a:hover:not([aria-current="page"]){color:#fff}
+
+main{max-width:68rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.view{display:none}
+.view.active{display:block}
+.save-warn{border-left-color:var(--danger);background:var(--surface);border:2px solid var(--danger);border-left-width:6px}
+.save-warn[hidden]{display:none}
+.notice{background:var(--gold-soft);border-left:4px solid var(--gold);padding:.75rem 1rem;border-radius:.25rem;margin-bottom:1.5rem;font-size:.95rem}
+.lead{color:var(--muted);max-width:44rem;margin:.4rem 0 1.25rem}
+h2{font-size:1.65rem;color:var(--ink)}
+h3{font-size:1.15rem}
+
+/* Übersicht */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:1.25rem 0 2rem}
+.stat{border-top:3px solid var(--blue);padding:.75rem 0 0}
+.stat.gold{border-color:var(--gold)}
+.stat b{display:block;font-family:"Fraunces",Georgia,serif;font-size:2.4rem;line-height:1;color:var(--ink)}
+.stat span{color:var(--muted);font-size:.95rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:38rem}
+th,td{text-align:left;padding:.7rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.9rem;color:var(--muted);font-weight:700;background:var(--blue-soft)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;padding:.1rem .55rem;border-radius:1rem;font-size:.85rem;font-weight:700;background:var(--blue-soft);color:var(--blue)}
+.pill.offen{background:var(--gold-soft);color:var(--gold-text)}
+.pill.vergeben{background:var(--blue-soft);color:var(--blue)}
+.pill.erledigt{background:transparent;color:var(--ok);border:1px solid var(--ok)}
+
+/* Formulare */
+.grid2{display:grid;grid-template-columns:1fr;gap:2rem}
+@media (min-width:56rem){.grid2{grid-template-columns:1.25fr 1fr}}
+form{background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1.25rem}
+fieldset{border:none;margin:0 0 1.25rem;padding:0}
+legend{font-weight:700;margin-bottom:.5rem;font-size:1rem}
+label{display:block;font-weight:700;margin:.85rem 0 .3rem;font-size:.95rem}
+input[type=text],input[type=tel],input[type=date],input[type=month],select,textarea{width:100%;font:inherit;padding:.6rem .7rem;border:1.5px solid var(--field);border-radius:.4rem;background:var(--bg);color:var(--ink);min-height:2.75rem}
+textarea{min-height:5rem;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:.5rem}
+.checks label{font-weight:400;margin:0;display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .75rem;border:1.5px solid var(--field);border-radius:2rem;cursor:pointer;background:var(--bg);min-height:2.75rem}
+.checks input{accent-color:var(--blue);width:1.3rem;height:1.3rem}
+.checks label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.inline{display:flex;align-items:center;gap:.5rem;font-weight:400;min-height:2.75rem}
+.inline input{accent-color:var(--blue);width:1.4rem;height:1.4rem}
+.btn{font:inherit;font-weight:700;border:none;border-radius:.4rem;padding:.7rem 1.1rem;cursor:pointer;background:var(--blue);color:var(--on-blue)}
+.btn.gold{background:var(--gold);color:#1A1405}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--line)}
+.btn.small{padding:.4rem .9rem;font-size:.95rem;min-height:2.75rem}
+.btn.danger{background:transparent;color:var(--danger);border:1.5px solid var(--line)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.side h3{margin-bottom:.5rem}
+.group{margin:.85rem 0 0;min-width:0}
+.group>legend{font-weight:700;font-size:.95rem;margin:0 0 .3rem;padding:0}
+.step{border-top:1px solid var(--line);padding-top:1rem}
+.step>legend{display:flex;align-items:center;gap:.6rem;font-family:"Fraunces",Georgia,serif;font-size:1.15rem}
+.num{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--navy);color:var(--gold-bright);font-family:"Atkinson Hyperlegible",sans-serif;font-size:.95rem;flex:none}
+.hint{background:var(--blue-soft);border-left:3px solid var(--blue);padding:.6rem .8rem;border-radius:.25rem;font-size:.95rem;margin:.25rem 0 .5rem}
+.kartei summary{cursor:pointer;font-weight:700;padding:.7rem 0}
+.info{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:.35rem;background:var(--surface);padding:.55rem .8rem;margin:.75rem 0;font-size:.95rem}
+.info summary{cursor:pointer;font-weight:700;color:var(--blue);padding:.7rem 0}
+.info p,.info ul{margin:.5rem 0}
+.info ul{padding-left:1.2rem}
+.kartei dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .75rem;font-size:.92rem;margin:.5rem 0}
+.kartei dt{color:var(--muted)}
+.kartei dd{margin:0}
+.guide{list-style:none;padding:0;margin:0}
+.guide li{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px dashed var(--line);min-height:2.75rem}
+.guide li input{margin-top:.3rem;accent-color:var(--gold);width:1.4rem;height:1.4rem;flex:none}
+dialog{border:2px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink);max-width:28rem;width:calc(100% - 2rem);padding:1.25rem}
+dialog::backdrop{background:rgba(10,20,36,.6)}
+.toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:var(--on-navy);padding:.7rem 1.1rem;border-radius:.4rem;border-left:4px solid var(--gold-bright);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* Weitergabe */
+.handoff{display:grid;gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:.4rem;padding:1rem 1.1rem}
+.card.vergeben{border-left-color:var(--blue)}
+.card.erledigt{border-left-color:var(--ok);opacity:.8}
+.card header{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.card h3{font-size:1.2rem}
+.meta{color:var(--muted);font-size:.95rem;margin:.25rem 0 .6rem}
+.share{background:var(--bg);border:1px dashed var(--line);border-radius:.35rem;padding:.6rem .75rem;font-size:.95rem;white-space:pre-wrap}
+.match{font-size:.95rem;margin:.6rem 0 0}
+
+/* Listen */
+.lists{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.listbox{background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.1rem}
+.listbox p{color:var(--muted);font-size:.92rem;margin:.25rem 0 .75rem}
+.edit-list{list-style:none;padding:0;margin:0 0 .75rem}
+.edit-list li{display:flex;gap:.4rem;align-items:center;padding:.3rem 0}
+.edit-list input{flex:1;font:inherit;padding:.4rem .55rem;min-height:2.75rem;border:1.5px solid var(--field);border-radius:.35rem;background:var(--bg);color:var(--ink)}
+.icon-btn{border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:1.4rem;padding:.2rem .45rem;border-radius:.3rem;min-width:2.75rem;min-height:2.75rem}
+.icon-btn:hover{color:var(--danger)}
+footer{max-width:68rem;margin:0 auto;padding:0 1.25rem 2rem;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.nw-sheet{background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1.25rem;margin-top:1.25rem}
+.nw-sheet h3{margin-bottom:.25rem}
+.nw-sheet td.num-r,.nw-sheet th.num-r{text-align:right}
+.nw-sign{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+.nw-sign div{border-top:1px solid var(--ink);padding-top:.3rem;font-size:.9rem;color:var(--muted)}
+@media print{.masthead .tabs,.row,.btn,.icon-btn,.notice,.view:not(.active),#nw-controls{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="place">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold-bright)"><path d="M4 15 16 5l12 10"/><path d="M8 13v13h16V13"/><path d="M13 26v-7h6v7"/></svg>
+      </div>
+      <div>
+        <h1 id="cfg-title">Nachbarschaftshilfe Preungesheim</h1>
+        <p>Erstkontakt aufnehmen, Hilfe erfassen und passende Helfende finden – im Frankfurter Norden.</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Bereiche">
+      <a href="#uebersicht" data-view="uebersicht">Übersicht</a>
+      <a href="#hilfesuchende" data-view="hilfesuchende">Erstkontakt Hilfesuchende</a>
+      <a href="#helfende" data-view="helfende">Erstkontakt Helfende</a>
+      <a href="#weitergabe" data-view="weitergabe">Weitergabe an Helfende</a>
+      <a href="#nachweis" data-view="nachweis">Einsatznachweis</a>
+      <a href="#listen" data-view="listen">Listen bearbeiten</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="notice save-warn" id="save-warn" role="alert" hidden><strong>Achtung:</strong> Die Eingaben können im Browser nicht gespeichert werden (Speicher voll oder gesperrt, z. B. privates Fenster). Bitte sofort unter „Übersicht“ über „Daten exportieren“ sichern.</div>
+  <div class="notice">Musterversion mit fiktiven Beispieldaten. Einträge bleiben nur in diesem Browser gespeichert. Bitte noch keine echten Namen, Adressen oder Gesundheitsangaben eingeben, bis der Datenschutz des Vereins geklärt ist.</div>
+
+  <!-- ÜBERSICHT -->
+  <section class="view" id="view-uebersicht" aria-labelledby="h-uebersicht">
+    <h2 id="h-uebersicht">Übersicht</h2>
+    <p class="lead">Alle aufgenommenen Hilfeanfragen im Stadtteil, mit Stand der Vermittlung.</p>
+    <div class="stats" id="stats"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Eingang</th><th>Tätigkeit</th><th>Bereich</th><th>Wunschtermin</th><th>Stand</th></tr></thead>
+        <tbody id="overview-rows"></tbody>
+      </table>
+    </div>
+    <div class="row">
+      <button class="btn ghost" type="button" id="btn-export">Daten exportieren</button>
+      <label class="btn ghost" style="margin:0">Daten importieren<input type="file" id="file-import" accept="application/json" hidden></label>
+      <button class="btn danger" type="button" id="btn-reset">Auf Beispieldaten zurücksetzen</button>
+    </div>
+  </section>
+
+  <!-- HILFESUCHENDE -->
+  <section class="view" id="view-hilfesuchende" aria-labelledby="h-hs">
+    <h2 id="h-hs">Erstkontakt Hilfesuchende</h2>
+    <p class="lead">Beim Anruf ausfüllen. Für die Weitergabe an Helfende werden nur Tätigkeit, Straße und Termin verwendet.</p>
+    <div class="grid2">
+      <form id="form-hs" autocomplete="off">
+        <fieldset>
+          <legend>Kontakt</legend>
+          <label for="hs-name">Vorname oder Kürzel</label>
+          <input type="text" id="hs-name" required placeholder="z. B. Frau M.">
+          <label for="hs-street">Straße in Preungesheim</label>
+          <select id="hs-street" required></select>
+          <label for="hs-house">Hausnummer</label>
+          <input type="text" id="hs-house" placeholder="Nur intern sichtbar">
+          <label for="hs-bell">Klingelname oder Hinweis zum Haus</label>
+          <input type="text" id="hs-bell" placeholder="Nur intern sichtbar, z. B. Hinterhaus">
+          <label for="hs-phone">Telefon</label>
+          <input type="tel" id="hs-phone" placeholder="Nur intern sichtbar">
+          <label for="hs-by">Aufgenommen von</label>
+          <input type="text" id="hs-by" placeholder="Name der Koordination">
+          <label for="hs-via">Kontakt kam über</label>
+          <select id="hs-via"></select>
+        </fieldset>
+        <fieldset>
+          <legend>Welche Hilfe wird gebraucht?</legend>
+          <div class="checks" id="hs-tasks"></div>
+          <label for="hs-date">Wunschtermin</label>
+          <input type="text" id="hs-date" placeholder="z. B. Do vormittags oder 14.11.">
+          <label for="hs-repeat">Häufigkeit</label>
+          <select id="hs-repeat"></select>
+        </fieldset>
+        <fieldset>
+          <legend>Nur bei Handwerkshilfe</legend>
+          <p class="hint">Nur kleine Arbeiten, z. B. Wand streichen oder kleine Reparatur. Strom, Gas, Wasserleitungen und größere Arbeiten an Fachbetriebe oder die Hausverwaltung verweisen. Material zahlt die hilfesuchende Person.</p>
+          <div class="checks" id="hs-hw"></div>
+          <label for="hs-hw-what">Was genau ist zu tun?</label>
+          <input type="text" id="hs-hw-what" placeholder="z. B. Schlafzimmer, eine Wand, ca. 12 m², Farbe vorhanden">
+          <label for="hs-hw-mat">Material</label>
+          <select id="hs-hw-mat"></select>
+          <label class="inline" style="margin-top:.75rem"><input type="checkbox" id="hs-hw-landlord"> Mietwohnung: Vermieter oder Hausverwaltung ist einverstanden bzw. nicht zuständig</label>
+        </fieldset>
+        <fieldset>
+          <legend>Gut zu wissen für Helfende</legend>
+          <div class="checks" id="hs-notes"></div>
+          <label for="hs-floor">Etage der Wohnung</label>
+          <select id="hs-floor"></select>
+          <label for="hs-lift">Aufzug</label>
+          <select id="hs-lift"></select>
+          <label for="hs-free">Weitere Hinweise</label>
+          <textarea id="hs-free" placeholder="z. B. Klingel defekt, bitte anrufen"></textarea>
+        </fieldset>
+        <fieldset>
+          <legend>Formales</legend>
+          <label class="inline"><input type="checkbox" id="hs-consent"> Einwilligung zur Datenverarbeitung liegt unterschrieben vor</label>
+          <label for="hs-billing">Abrechnung über den Entlastungsbetrag</label>
+          <select id="hs-billing"></select>
+          <details class="info"><summary>Wie werden Kosten abgerechnet?</summary><p><strong>Grundregel:</strong> Helfende nehmen kein Geld von Hilfesuchenden an. Ausnahme ist Material, das sie auf Wunsch einkaufen – nur gegen Quittung.</p>
+<p><strong>Mit Pflegegrad:</strong> Der Verein stellt am Monatsende eine Abrechnung mit Datum, Tätigkeit und Stunden aus. Die hilfesuchende Person reicht sie bei ihrer Pflegekasse ein und bekommt bis zu <span data-cfg="entlastungsbetrag">131</span> € im Monat erstattet (Entlastungsbetrag). Voraussetzung ist die Anerkennung des Vereins. In Hessen dürfen Anbieter für Entlastung im Alltag höchstens <span data-cfg="hoechstsatzEntlastung">25</span> € je Stunde und für Betreuung höchstens <span data-cfg="hoechstsatzBetreuung">30</span> € je Stunde berechnen. Ob die Kasse auch direkt an den Verein zahlt (Abtretung), mit der jeweiligen Pflegekasse klären.</p>
+<p><strong>Ohne Pflegegrad:</strong> Der Verein beschließt, ob Einsätze kostenlos sind oder ein kleiner Beitrag erbeten wird; Spenden sind möglich.</p>
+<p><strong>Helfende:</strong> erhalten ihre Aufwandsentschädigung und Fahrtkosten vom Verein, nicht von den Hilfesuchenden. Steuerfrei bis zur Ehrenamtspauschale.</p>
+<p><strong>Handwerk:</strong> nicht über den Entlastungsbetrag abrechenbar; Arbeit unentgeltlich, Material zahlt die hilfesuchende Person direkt.</p></details>
+        </fieldset>
+        <div class="row"><button class="btn" type="submit">Anfrage speichern</button><button class="btn ghost" type="reset">Formular leeren</button></div>
+      </form>
+      <aside class="side">
+        <h3>Gesprächsleitfaden</h3>
+        <p class="lead" style="margin-top:0">Zum Abhaken während des Anrufs. Die Punkte lassen sich unter „Listen bearbeiten“ anpassen.</p>
+        <ul class="guide" id="guide-hs"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- HELFENDE -->
+  <section class="view" id="view-helfende" aria-labelledby="h-he">
+    <h2 id="h-he">Erstkontakt Helfende</h2>
+    <p class="lead">Das Kennenlerngespräch folgt sechs Schritten. Zu jedem Schritt steht, worauf es ankommt; die Antworten landen in der Kartei.</p>
+    <div class="grid2">
+      <form id="form-he" autocomplete="off">
+        <fieldset class="step">
+          <legend>Grunddaten</legend>
+          <label for="he-name">Vorname oder Kürzel</label>
+          <input type="text" id="he-name" required placeholder="z. B. Jonas K.">
+          <label for="he-street">Wohnt in der Nähe von</label>
+          <select id="he-street"></select>
+          <label for="he-phone">Telefon</label>
+          <input type="tel" id="he-phone" placeholder="Nur intern sichtbar">
+          <label for="he-by">Gespräch geführt von</label>
+          <input type="text" id="he-by" placeholder="Name der Koordination">
+          <label for="he-job">Berufliche Situation</label>
+          <select id="he-job"></select>
+          <label for="he-job-note">Beruf oder früherer Beruf</label>
+          <input type="text" id="he-job-note" placeholder="z. B. Krankenpflegerin, Busfahrer, Studentin Soziale Arbeit">
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="num">1</span>Motivation und Erfahrung erfragen</legend>
+          <p class="hint">Offen fragen: „Was bringt Sie zu uns?“ und „Was haben Sie schon gemacht, beruflich oder ehrenamtlich?“ Zuhören, nicht bewerten. Ziel ist, Stärken und Grenzen früh zu erkennen.</p>
+          <label for="he-motiv">Motivation in eigenen Worten</label>
+          <textarea id="he-motiv" placeholder="z. B. Möchte im Ruhestand etwas Sinnvolles tun, hat selbst die Mutter gepflegt"></textarea>
+          <fieldset class="group"><legend>Vorerfahrung</legend><div class="checks" id="he-exp"></div></fieldset>
+          <label for="he-lang">Sprachen</label>
+          <input type="text" id="he-lang" placeholder="z. B. Deutsch, Türkisch, Englisch">
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="num">2</span>Zeitfenster und Tätigkeiten festhalten</legend>
+          <p class="hint">Lieber wenige, verlässliche Zeitfenster als viele unsichere. Auch fragen, was die Person nicht übernehmen möchte – das verhindert spätere Absagen.</p>
+          <fieldset class="group"><legend>Zeitfenster</legend><div class="checks" id="he-days"></div></fieldset>
+          <fieldset class="group"><legend>Tätigkeiten</legend><div class="checks" id="he-tasks"></div></fieldset>
+          <label for="he-freq">Wie oft im Monat?</label>
+          <select id="he-freq"></select>
+          <fieldset class="group"><legend>Unterwegs mit</legend><div class="checks" id="he-mob"></div></fieldset>
+          <label for="he-no">Was möchte die Person nicht übernehmen?</label>
+          <input type="text" id="he-no" placeholder="z. B. keine Haushalte mit Hund, keine Fahrten">
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="num">2a</span>Handwerkliche Eignung (nur bei Interesse an kleinen Handwerksarbeiten)</legend>
+          <p class="hint">Wir übernehmen nur kleine Arbeiten: Wände streichen, Bild oder Regal anbringen, Möbel aufbauen, Tropfhahn-Dichtung oder Glühbirne wechseln. Keine Arbeiten an Strom-, Gas- oder Wasserleitungen, keine Arbeiten auf hohen Leitern oder Gerüsten, nichts, wofür eine Meisterfirma nötig ist. Handwerkshilfe ist unentgeltlich; Material zahlen die Hilfesuchenden.</p>
+          <label for="he-hw-level">Erfahrung</label>
+          <select id="he-hw-level"></select>
+          <fieldset class="group"><legend>Kann übernehmen</legend><div class="checks" id="he-hw"></div></fieldset>
+          <label for="he-hw-trade">Gelernter Beruf oder Gewerk</label>
+          <input type="text" id="he-hw-trade" placeholder="z. B. Maler und Lackierer, Schreiner">
+          <label class="inline" style="margin-top:.75rem"><input type="checkbox" id="he-hw-tools"> Bringt eigenes Werkzeug mit</label>
+          <label class="inline"><input type="checkbox" id="he-hw-limits"> Grenzen der Handwerkshilfe erklärt und verstanden</label>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="num">3</span>Erweitertes Führungszeugnis erklären und Einsichtnahme notieren</legend>
+          <p class="hint">Erklären: Wer mit älteren, hilfsbedürftigen Menschen arbeitet, legt ein erweitertes Führungszeugnis vor. Es kostet <span data-cfg="fuehrungszeugnisGebuehr">13</span> € (Bürgeramt oder online beim Bundesamt für Justiz). Die Gebühr entfällt nur, wenn es für ein Ehrenamt bei einer gemeinnützigen Einrichtung gebraucht wird und die Bescheinigung des Vereins schon beim Antrag vorliegt – nachträglich wird nichts erstattet. Solange die Gemeinnützigkeit des Vereins nicht festgestellt ist, mit den <span data-cfg="fuehrungszeugnisGebuehr">13</span> € rechnen und klären, ob der Verein sie übernimmt. Der Verein schaut das Zeugnis nur an und notiert Datum und Ergebnis – das Dokument wird nicht kopiert oder gespeichert.</p>
+          <label for="he-fz-status">Stand</label>
+          <select id="he-fz-status"></select>
+          <label for="he-fz-fee">Gebühr von <span data-cfg="fuehrungszeugnisGebuehr">13</span> €</label>
+          <select id="he-fz-fee"></select>
+          <label for="he-fz">Eingesehen am</label>
+          <input type="date" id="he-fz">
+          <label for="he-fz-by">Eingesehen von</label>
+          <input type="text" id="he-fz-by" placeholder="Name der Koordination">
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="num">4</span>Versicherung und Aufwandsentschädigung erklären</legend>
+          <p class="hint">Erklären: Während der Einsätze greifen die Haftpflicht des Vereins und die gesetzliche Unfallversicherung für Ehrenamtliche; Hessen hat zusätzlich eine Sammelversicherung. Eine Aufwandsentschädigung ist bis zur Ehrenamtspauschale (<span data-cfg="ehrenamtspauschale">960</span> € im Jahr) steuerfrei. Fahrtkosten werden nach Vereinsregel erstattet.</p>
+          <p class="hint" style="border-left-color:var(--gold);background:var(--gold-soft)"><strong>Steuerlicher Vorteil, oft unbekannt:</strong> Einnahmen aus dem Ehrenamt für einen gemeinnützigen Verein sind bis <span data-cfg="ehrenamtspauschale">960</span> € im Jahr steuer- und sozialabgabenfrei (Ehrenamtspauschale, § 3 Nr. 26a EStG). Für betreuende Tätigkeiten, etwa die Betreuung alter oder kranker Menschen, kann stattdessen die Übungsleiterpauschale bis <span data-cfg="uebungsleiterpauschale">3.300</span> € im Jahr gelten (§ 3 Nr. 26 EStG). Wer auf eine vereinbarte Entschädigung verzichtet, kann sie als Spende absetzen, wenn der Verzicht vorher schriftlich geregelt ist. Bei Bürgergeld oder Grundsicherung gelten eigene Anrechnungsregeln – dann im Jobcenter oder Sozialamt nachfragen. Beträge laut Fachportalen ab 2026; keine Steuerberatung.</p>
+          <label for="he-tax">Steuerlicher Vorteil</label>
+          <select id="he-tax"></select>
+          <details class="info"><summary>Versicherungsschutz: was gilt?</summary><p>Eine Haftpflichtversicherung ist für Nachbarschaftshilfe in Hessen nicht vorgeschrieben, wird aber empfohlen. Der Verein schließt eine Vereinshaftpflicht ab, die auch Schäden bei Einsätzen abdeckt (Schlüsselverlust und Bearbeitungsschäden bei Handwerksarbeiten mitversichern).</p>
+<p>Unfälle: Ehrenamtliche in der Wohlfahrtspflege können über die gesetzliche Unfallversicherung (Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege, BGW) geschützt sein – das klärt der Verein mit der BGW. Wo kein anderer Schutz greift, springt die Sammelversicherung des Landes Hessen für Ehrenamtliche ein (Haftpflicht und Unfall, nachrangig, ohne Anmeldung).</p>
+<p>Fahrdienste mit dem eigenen Auto: Zuerst haftet die Kfz-Versicherung der helfenden Person. Ob der Verein eine Zusatzversicherung für Schäden am eigenen Auto abschließt, entscheidet der Vorstand.</p></details>
+          <details class="info"><summary>Wie werden Kosten abgerechnet?</summary><p><strong>Grundregel:</strong> Helfende nehmen kein Geld von Hilfesuchenden an. Ausnahme ist Material, das sie auf Wunsch einkaufen – nur gegen Quittung.</p>
+<p><strong>Mit Pflegegrad:</strong> Der Verein stellt am Monatsende eine Abrechnung mit Datum, Tätigkeit und Stunden aus. Die hilfesuchende Person reicht sie bei ihrer Pflegekasse ein und bekommt bis zu <span data-cfg="entlastungsbetrag">131</span> € im Monat erstattet (Entlastungsbetrag). Voraussetzung ist die Anerkennung des Vereins. In Hessen dürfen Anbieter für Entlastung im Alltag höchstens <span data-cfg="hoechstsatzEntlastung">25</span> € je Stunde und für Betreuung höchstens <span data-cfg="hoechstsatzBetreuung">30</span> € je Stunde berechnen. Ob die Kasse auch direkt an den Verein zahlt (Abtretung), mit der jeweiligen Pflegekasse klären.</p>
+<p><strong>Ohne Pflegegrad:</strong> Der Verein beschließt, ob Einsätze kostenlos sind oder ein kleiner Beitrag erbeten wird; Spenden sind möglich.</p>
+<p><strong>Helfende:</strong> erhalten ihre Aufwandsentschädigung und Fahrtkosten vom Verein, nicht von den Hilfesuchenden. Steuerfrei bis zur Ehrenamtspauschale.</p>
+<p><strong>Handwerk:</strong> nicht über den Entlastungsbetrag abrechenbar; Arbeit unentgeltlich, Material zahlt die hilfesuchende Person direkt.</p></details>
+          <label class="inline"><input type="checkbox" id="he-ins"> Versicherungsschutz erklärt</label>
+          <label class="inline"><input type="checkbox" id="he-bill"> Abrechnung der Kosten erklärt</label>
+          <label for="he-comp">Aufwandsentschädigung gewünscht</label>
+          <select id="he-comp"></select>
+          <label class="inline" style="margin-top:.75rem"><input type="checkbox" id="he-fahrt"> Fahrtkosten-Erstattung gewünscht</label>
+          <label class="inline"><input type="checkbox" id="he-eh"> Erste-Hilfe-Kurs in den letzten drei Jahren</label>
+          <label class="inline"><input type="checkbox" id="he-eh-want"> Möchte am nächsten Erste-Hilfe-Kurs teilnehmen</label>
+          <details class="info"><summary>Ist ein Erste-Hilfe-Kurs notwendig?</summary><p>Für Einsätze, die über den Entlastungsbetrag abgerechnet werden, verlangt das Land Hessen bei der Nachbarschaftshilfe einen Erste-Hilfe-Kurs, der beim ersten Einsatz nicht länger als drei Jahre zurückliegt. Für reine Gefälligkeiten ohne Abrechnung ist er nicht vorgeschrieben, wird aber für alle Helfenden empfohlen.</p>
+<p>Kurse bieten z. B. Rotes Kreuz, Johanniter, Malteser und ASB an (ca. ein Tag). Der Verein kann Kurse gesammelt buchen und über Fördermittel, etwa das Ortsbeiratsbudget, finanzieren.</p></details>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="num">5</span>Schweigepflicht und Datenschutz besprechen</legend>
+          <p class="hint">Erklären: Alles, was Helfende bei Einsätzen erfahren, bleibt vertraulich – auch gegenüber Nachbarn und Familie. Kontaktdaten der Hilfesuchenden gibt es erst nach Zusage, und sie werden nach dem Einsatz nicht weiter genutzt. Die Verschwiegenheitserklärung wird unterschrieben.</p>
+          <details class="info"><summary>Was steht in der Verschwiegenheitserklärung?</summary><p>Die helfende Person verpflichtet sich schriftlich:</p>
+<ul><li>über alles, was sie bei Einsätzen über Gesundheit, Familie, Finanzen und Wohnung erfährt, zu schweigen – auch nach Ende des Engagements;</li>
+<li>Daten der Hilfesuchenden nur für den jeweiligen Einsatz zu nutzen, nicht weiterzugeben und danach zu löschen (Vertraulichkeit nach der Datenschutz-Grundverordnung);</li>
+<li>keine Fotos oder Nachrichten über Hilfesuchende in sozialen Netzwerken oder Gruppen zu teilen;</li>
+<li>Schlüssel und Unterlagen sorgfältig aufzubewahren und zurückzugeben.</li></ul>
+<p>Eine Ausfertigung bleibt beim Verein, eine bei der helfenden Person. Ausnahme von der Schweigepflicht: akute Gefahr – dann 112 rufen und die Koordination informieren.</p></details>
+          <label class="inline"><input type="checkbox" id="he-nda"> Verschwiegenheitserklärung unterschrieben</label>
+          <label for="he-nda-date">Unterschrieben am</label>
+          <input type="date" id="he-nda-date">
+          <label class="inline" style="margin-top:.75rem"><input type="checkbox" id="he-consent"> Einwilligung zur Speicherung der eigenen Daten liegt vor</label>
+          <label for="he-contact">Bevorzugter Kontaktweg für Anfragen</label>
+          <select id="he-contact"></select>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="num">6</span>Zum nächsten Helfendentreffen einladen</legend>
+          <p class="hint">Das Treffen ist der wichtigste Bindungsmoment: Neue lernen die anderen kennen und fragen ohne Scheu. Termin und Ort direkt nennen, z. B. Begegnungszentrum Jaspertstraße 11.</p>
+          <label for="he-meet">Nächstes Treffen</label>
+          <input type="text" id="he-meet" placeholder="z. B. Mi 18.11., 18 Uhr, Jaspertstraße 11">
+          <label for="he-meet-ok">Teilnahme</label>
+          <select id="he-meet-ok"></select>
+          <label for="he-next">Nächster Schritt und Notizen</label>
+          <textarea id="he-next" placeholder="z. B. Erster Einsatz gemeinsam mit Lea S."></textarea>
+        </fieldset>
+        <div class="row"><button class="btn" type="submit">In die Kartei aufnehmen</button><button class="btn ghost" type="reset">Formular leeren</button></div>
+      </form>
+      <aside class="side">
+        <h3>Kartei der Helfenden</h3>
+        <ul class="guide" id="helper-list"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WEITERGABE -->
+  <section class="view" id="view-weitergabe" aria-labelledby="h-wg">
+    <h2 id="h-wg">Weitergabe an Helfende</h2>
+    <p class="lead">Jede offene Anfrage als kurzer Text ohne Namen und Telefonnummer – zum Kopieren in Telefon-, SMS- oder Gruppennachricht. Kontaktdaten erst nach Zusage herausgeben.</p>
+    <div class="handoff" id="handoff"></div>
+  </section>
+
+  <!-- NACHWEIS -->
+  <section class="view" id="view-nachweis" aria-labelledby="h-nw">
+    <h2 id="h-nw">Einsatznachweis</h2>
+    <p class="lead">Monatliche Aufstellung für die Pflegekasse: Datum, Tätigkeit, Stunden. Es erscheinen nur erledigte Einsätze mit erfassten Stunden; reine Handwerksarbeiten sind nicht über den Entlastungsbetrag abrechenbar und fehlen hier.</p>
+    <div class="row" id="nw-controls" style="margin-top:0;align-items:flex-end">
+      <div><label for="nw-month" style="margin-top:0">Monat</label><input type="month" id="nw-month"></div>
+      <div><label for="nw-person" style="margin-top:0">Hilfesuchende Person</label><select id="nw-person"></select></div>
+      <button class="btn gold" type="button" id="btn-nw-print">Drucken oder als PDF speichern</button>
+    </div>
+    <div id="nw-out"></div>
+  </section>
+
+  <!-- LISTEN -->
+  <section class="view" id="view-listen" aria-labelledby="h-li">
+    <h2 id="h-li">Listen bearbeiten</h2>
+    <p class="lead">Diese Listen speisen alle Formulare. Änderungen werden sofort gespeichert.</p>
+    <div class="lists" id="lists"></div>
+    <section class="listbox" style="margin-top:1.25rem">
+      <h3>Straßenliste importieren (CSV)</h3>
+      <p>Spalten: <code>strasse;stadtteil;stadtbezirk</code>, Trennzeichen Semikolon. Übernommen werden nur Zeilen des eingestellten Stadtteils (<strong data-cfg="stadtteil">Preungesheim</strong>); fehlt die Spalte Stadtteil, werden alle Zeilen übernommen. Die bisherige Straßenliste wird ersetzt.</p>
+      <label class="btn ghost" style="margin:0">CSV wählen<input type="file" id="file-streets" accept=".csv,text/csv,text/plain" hidden></label>
+    </section>
+  </section>
+</main>
+<footer id="cfg-footer">Nachbarschaftshilfe Frankfurter Norden e.V. (in Gründung) · Musterversion für Preungesheim</footer>
+<dialog id="dlg-hours" aria-labelledby="dlg-hours-h">
+  <form method="dialog" id="dlg-hours-form" style="border:none;padding:0;background:none">
+    <h3 id="dlg-hours-h">Einsatz erledigt</h3>
+    <label for="dlg-hours-in">Dauer in Stunden (z. B. 2,5)</label>
+    <input type="text" id="dlg-hours-in" inputmode="decimal" autocomplete="off" aria-describedby="dlg-hours-err">
+    <p id="dlg-hours-err" role="alert" style="color:var(--danger);min-height:1.5em;margin:.4rem 0 0"></p>
+    <div class="row"><button class="btn" type="submit" value="ok">Speichern</button><button class="btn ghost" type="button" value="none">Ohne Stunden erledigen</button><button class="btn ghost" type="button" value="cancel">Abbrechen</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const KEY = "nh-preungesheim-v1";
+  const LISTS_META = {
+    tasks:{title:"Tätigkeiten",hint:"Was Helfende übernehmen können."},
+    notes:{title:"Hinweise für Helfende",hint:"Besonderheiten, die beim Einsatz wichtig sind."},
+    streets:{title:"Straßen in Preungesheim",hint:"Für Auswahl und Gebietsprüfung. Für einen anderen Stadtteil einfach austauschen."},
+    via:{title:"Kontaktwege",hint:"Wie die Anfrage zum Verein kam."},
+    days:{title:"Zeitfenster",hint:"Verfügbarkeit der Helfenden."},
+    guideHs:{title:"Leitfaden Hilfesuchende",hint:"Fragen und Punkte für das erste Telefonat."},
+    hw:{title:"Kleine Handwerksarbeiten",hint:"Was wir übernehmen. Nur kleine Arbeiten ohne Strom-, Gas- und Wasserleitungen."},
+    exp:{title:"Vorerfahrung",hint:"Auswahl im Kennenlerngespräch, Schritt 1."},
+    mob:{title:"Unterwegs mit",hint:"Mobilität der Helfenden, Schritt 2."}
+  };
+  /* Konfiguration statt Code: app/config.json (Sätze, Listen, Auswahlfelder) überschreibt diese Werte, nur über http/https ladbar.
+     Die eingebettete Kopie unten ist die Rückfallebene bei file:// und wird per tools/sync_app_config.py erzeugt. */
+  /* CONFIG:BEGIN – erzeugt von tools/sync_app_config.py aus app/config.json, nicht von Hand ändern */
+  const CONFIG_DEFAULT = {
+    "titel": "Nachbarschaftshilfe Preungesheim",
+    "verein": "Nachbarschaftshilfe Frankfurter Norden e.V. (in Gründung)",
+    "stadtteil": "Preungesheim",
+    "telefon": "",
+    "entlastungsbetrag": 131,
+    "hoechstsatzEntlastung": 25,
+    "hoechstsatzBetreuung": 30,
+    "ehrenamtspauschale": 960,
+    "uebungsleiterpauschale": 3300,
+    "fuehrungszeugnisGebuehr": 13,
+    "listen": {
+      "tasks": [
+        "Einkaufen",
+        "Arztbegleitung",
+        "Spaziergang",
+        "Behördengang",
+        "Gesellschaft und Vorlesen",
+        "Fahrdienst",
+        "Kleine Hilfe im Haushalt",
+        "Hilfe mit Handy oder Post",
+        "Kleine Handwerksarbeiten"
+      ],
+      "notes": [
+        "Rollator",
+        "Rollstuhl",
+        "Hund im Haushalt",
+        "Hört schlecht",
+        "Sieht schlecht",
+        "Vorher anrufen",
+        "Allein lebend"
+      ],
+      "via": [
+        "Eigener Anruf",
+        "Angehörige",
+        "Ehrenamtlicher Sozialer Dienst",
+        "Kirchengemeinde",
+        "Quartiersmanagement",
+        "Flyer",
+        "Ortsbeirat"
+      ],
+      "days": [
+        "Mo vormittags",
+        "Mo nachmittags",
+        "Di vormittags",
+        "Di nachmittags",
+        "Mi vormittags",
+        "Mi nachmittags",
+        "Do vormittags",
+        "Do nachmittags",
+        "Fr vormittags",
+        "Fr nachmittags",
+        "Wochenende"
+      ],
+      "guideHs": [
+        "Vorstellen: Name, Verein, ehrenamtlich und kostenlos",
+        "Was wird gebraucht, wann und wie oft?",
+        "Straße prüfen: liegt sie in Preungesheim?",
+        "Rollstuhl oder Rollator? Etage und Aufzug erfragen",
+        "Bei Handwerk: nur kleine Arbeiten, Material klären, Vermieter fragen",
+        "Besonderheiten erfragen (Haustiere, Hören, Sehen)",
+        "Erklären: Rückruf, sobald jemand zugesagt hat",
+        "Einwilligungsformular ankündigen (bringt die helfende Person mit)",
+        "Notfälle: bei akuter Gefahr 112, Pflege über den Pflegedienst"
+      ],
+      "hw": [
+        "Wände streichen",
+        "Bilder und Regale anbringen",
+        "Möbel aufbauen",
+        "Kleine Reparaturen (Dichtung, Scharnier, Griff)",
+        "Glühbirne oder Lampenschirm wechseln",
+        "Gardinen aufhängen",
+        "Rauchmelder montieren"
+      ],
+      "exp": [
+        "Pflege oder Betreuung in der Familie",
+        "Beruf im Sozial- oder Gesundheitsbereich",
+        "Anderes Ehrenamt",
+        "Keine Vorerfahrung"
+      ],
+      "mob": [
+        "Zu Fuß",
+        "Fahrrad",
+        "Bus und Bahn",
+        "Eigenes Auto"
+      ],
+      "guideHe": [
+        "Motivation und Erfahrung erfragen",
+        "Zeitfenster und Tätigkeiten festhalten",
+        "Erweitertes Führungszeugnis erklären und Einsichtnahme notieren",
+        "Versicherung und Aufwandsentschädigung erklären",
+        "Schweigepflicht und Datenschutz besprechen",
+        "Zum nächsten Helfendentreffen einladen"
+      ]
+    },
+    "auswahl": {
+      "haeufigkeit": [
+        "Einmalig",
+        "Wöchentlich",
+        "Alle zwei Wochen",
+        "Monatlich"
+      ],
+      "material": [
+        "Vorhanden",
+        "Wird von der hilfesuchenden Person gekauft",
+        "Helfende besorgen, Kosten werden erstattet"
+      ],
+      "etage": [
+        "Erdgeschoss",
+        "Hochparterre (einige Stufen)",
+        "1. Stock",
+        "2. Stock",
+        "3. Stock",
+        "4. Stock",
+        "5. Stock oder höher"
+      ],
+      "aufzug": [
+        "Aufzug vorhanden",
+        "Kein Aufzug",
+        "Aufzug oft defekt"
+      ],
+      "abrechnung": [
+        "Noch klären",
+        "Möglich",
+        "Nicht möglich"
+      ],
+      "beruf": [
+        "Berufstätig in Vollzeit",
+        "Berufstätig in Teilzeit",
+        "Selbstständig",
+        "In Ausbildung oder Studium",
+        "In Rente oder Pension",
+        "Arbeitssuchend",
+        "In Elternzeit oder Familienarbeit",
+        "Sonstiges"
+      ],
+      "einsaetzeProMonat": [
+        "1–2 Einsätze",
+        "3–4 Einsätze",
+        "5 oder mehr",
+        "Nur bei Bedarf"
+      ],
+      "handwerkErfahrung": [
+        "Geübte Heimwerkerin oder geübter Heimwerker",
+        "Gelernte Handwerkerin oder gelernter Handwerker",
+        "Handwerkerin oder Handwerker im Ruhestand"
+      ],
+      "fzStand": [
+        "Erklärt, noch nicht beantragt",
+        "Aufforderungsschreiben des Vereins ausgehändigt",
+        "Bescheinigung zur Gebührenbefreiung ausgehändigt",
+        "Beim Bürgeramt beantragt",
+        "Eingesehen, keine relevanten Eintragungen"
+      ],
+      "fzGebuehr": [
+        "Noch offen",
+        "Gebührenbefreit (Bescheinigung lag beim Antrag vor)",
+        "Selbst bezahlt",
+        "Vom Verein erstattet"
+      ],
+      "steuer": [
+        "Noch nicht besprochen",
+        "War bekannt",
+        "War nicht bekannt, jetzt erklärt",
+        "Nicht relevant"
+      ],
+      "entschaedigung": [
+        "Noch offen",
+        "Ja",
+        "Nein, ehrenamtlich ohne Entschädigung"
+      ],
+      "kontaktweg": [
+        "Anruf",
+        "SMS",
+        "E-Mail",
+        "Messenger"
+      ],
+      "treffenTeilnahme": [
+        "Zugesagt",
+        "Vielleicht",
+        "Kann nicht, nächstes Mal"
+      ]
+    }
+  };
+  /* CONFIG:END */
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const pick = (group,k) => (cfg[group] && Array.isArray(cfg[group][k]) && cfg[group][k].length ? cfg[group][k] : CONFIG_DEFAULT[group][k]);
+  let cfg = Object.assign({}, CONFIG_DEFAULT);
+  function applyConfig(){
+    document.title = "Erstkontakt – " + cfg.titel;
+    $("#cfg-title").textContent = cfg.titel;
+    $("#cfg-footer").textContent = cfg.verein + " · Musterversion für " + cfg.stadtteil + (cfg.telefon ? " · Telefon " + cfg.telefon : "");
+    document.querySelectorAll("[data-cfg]").forEach(el => { const v = cfg[el.dataset.cfg]; if(v !== undefined) el.textContent = typeof v === "number" ? v.toLocaleString("de-DE") : v; });
+    LISTS_META.streets.title = "Straßen in " + cfg.stadtteil;
+  }
+  const DEFAULT = {
+    lists: Object.assign({streets:["Alt Preungesheim","An den Drei Steinen","Gravensteiner Platz","Homburger Landstraße","Jaspertstraße","Kantapfelstraße","Weinstraße","Wegscheidestraße","Renettenstraße","Am Jessenapfel","Obere Kreuzäckerstraße"]}, clone(CONFIG_DEFAULT.listen)),
+    requests:[
+      {id:"r1",in:"2026-10-28",name:"Frau M.",street:"Jaspertstraße",tasks:["Einkaufen"],date:"Do vormittags",repeat:"Wöchentlich",notes:["Rollator"],floor:"3. Stock",lift:"Aufzug vorhanden",free:"Großer Wocheneinkauf beim Supermarkt am Gravensteiner Platz.",status:"offen",helper:""},
+      {id:"r2",in:"2026-10-29",name:"Herr B.",street:"Alt Preungesheim",tasks:["Arztbegleitung"],date:"05.11., 9:30 Uhr",repeat:"Einmalig",notes:["Hört schlecht"],free:"Termin beim Augenarzt, Begleitung hin und zurück.",status:"vergeben",helper:"Lea S."},
+      {id:"r3",in:"2026-10-30",name:"Frau K.",street:"Homburger Landstraße",tasks:["Gesellschaft und Vorlesen","Spaziergang"],date:"Di nachmittags",repeat:"Wöchentlich",notes:["Allein lebend","Rollstuhl"],floor:"Erdgeschoss",lift:"",free:"Freut sich über Gespräche und eine Runde zum Park.",status:"offen",helper:""},
+      {id:"r4",in:"2026-10-31",name:"Herr T.",street:"Kantapfelstraße",tasks:["Hilfe mit Handy oder Post"],date:"Mi vormittags",repeat:"Einmalig",notes:["Sieht schlecht"],free:"Briefe von der Krankenkasse vorlesen und sortieren.",status:"offen",helper:""},
+      {id:"r6",in:"2026-11-01",name:"Herr A.",street:"Wegscheidestraße",tasks:["Kleine Handwerksarbeiten"],date:"Sa vormittags",repeat:"Einmalig",notes:[],floor:"2. Stock",lift:"Kein Aufzug",hw:["Wände streichen"],hwWhat:"Flur, zwei Wände, Farbe vorhanden",hwMat:"Vorhanden",hwLandlord:true,free:"",status:"offen",helper:""},
+      {id:"r5",in:"2026-10-24",name:"Frau D.",street:"Weinstraße",tasks:["Behördengang"],date:"28.10.",repeat:"Einmalig",notes:[],free:"Begleitung zum Bürgeramt.",status:"erledigt",helper:"Jonas K.",doneDate:"2026-10-28",hours:2}
+    ],
+    helpers:[
+      {id:"h1",name:"Lea S.",street:"Gravensteiner Platz",job:"In Rente oder Pension",jobNote:"früher Krankenpflegerin",tax:"War nicht bekannt, jetzt erklärt",motiv:"Im Ruhestand, möchte Kontakt zu Menschen im Viertel",exp:["Beruf im Sozial- oder Gesundheitsbereich"],freq:"3–4 Einsätze",fzStatus:"Eingesehen, keine relevanten Eintragungen",nda:true,ndaDate:"2026-09-12",consent:true,ins:true,comp:"Nein, ehrenamtlich ohne Entschädigung",contact:"Anruf",meet:"Mi 18.11., 18 Uhr, Jaspertstraße 11",meetOk:"Zugesagt",days:["Mo vormittags","Mi vormittags","Do vormittags"],tasks:["Arztbegleitung","Einkaufen","Behördengang"],fz:"2026-09-12",eh:true,car:true},
+      {id:"h2",name:"Jonas K.",street:"Jaspertstraße",job:"In Ausbildung oder Studium",jobNote:"Student Soziale Arbeit",tax:"War bekannt",motiv:"Student, will neben dem Studium helfen",exp:["Anderes Ehrenamt"],freq:"1–2 Einsätze",fzStatus:"Eingesehen, keine relevanten Eintragungen",nda:true,ndaDate:"2026-10-02",consent:true,ins:true,comp:"Ja",contact:"Messenger",days:["Di nachmittags","Do nachmittags","Wochenende"],tasks:["Spaziergang","Gesellschaft und Vorlesen","Hilfe mit Handy oder Post","Behördengang"],fz:"2026-10-02",eh:false,car:false},
+      {id:"h4",name:"Klaus R.",street:"Kantapfelstraße",motiv:"Malermeister im Ruhestand, will sein Können weitergeben",exp:["Anderes Ehrenamt"],freq:"1–2 Einsätze",days:["Wochenende","Sa vormittags"],tasks:["Kleine Handwerksarbeiten"],hwLevel:"Handwerkerin oder Handwerker im Ruhestand",hwTrade:"Maler und Lackierer",hw:["Wände streichen","Bilder und Regale anbringen","Kleine Reparaturen (Dichtung, Scharnier, Griff)"],hwTools:true,hwLimits:true,fzStatus:"Eingesehen, keine relevanten Eintragungen",fzFee:"Selbst bezahlt",fz:"2026-10-20",nda:true,ndaDate:"2026-10-20",consent:true,ins:true,comp:"Nein, ehrenamtlich ohne Entschädigung",contact:"Anruf",eh:false,car:true},
+      {id:"h3",name:"Renate W.",street:"Alt Preungesheim",motiv:"Liest gern vor, kennt viele im Stadtteil",exp:["Pflege oder Betreuung in der Familie"],fzStatus:"Beim Bürgeramt beantragt",nda:false,consent:true,ins:true,comp:"Noch offen",contact:"Anruf",meet:"Mi 18.11., 18 Uhr, Jaspertstraße 11",meetOk:"Vielleicht",days:["Di nachmittags","Mi vormittags"],tasks:["Gesellschaft und Vorlesen","Hilfe mit Handy oder Post"],fz:"",eh:true,car:false}
+    ],
+    checks:{}
+  };
+
+  let state;
+  /* Prüft und ergänzt geladene oder importierte Daten. Ungültige Einträge werden verworfen und gezählt. */
+  const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+  const strArr = v => Array.isArray(v) ? v.filter(t=>typeof t==="string" && t.trim()).map(t=>t.trim()) : [];
+  const str = v => (typeof v==="string" || typeof v==="number") ? String(v) : "";
+  const isoDate = v => typeof v==="string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  function normalize(d){
+    if(!isObj(d) || !isObj(d.lists)) return null;
+    const out = {lists:{}, requests:[], helpers:[], checks:{}, dropped:0};
+    for(const k in DEFAULT.lists){ const a = strArr(d.lists[k]); out.lists[k] = a.length ? a : DEFAULT.lists[k].slice(); }
+    const ids = new Set();
+    const uniq = (id,p) => { id = str(id); while(!id || ids.has(id)) id = uid(p); ids.add(id); return id; };
+    (Array.isArray(d.requests) ? d.requests : []).forEach(x=>{
+      if(!isObj(x)){ out.dropped++; return; }
+      const tasks = strArr(x.tasks);
+      if(!tasks.length || !str(x.name).trim()){ out.dropped++; return; }
+      const hours = Number(x.hours);
+      out.requests.push(Object.assign({}, x, {
+        id:uniq(x.id,"r"), in:isoDate(x.in)?x.in:today(), name:str(x.name).trim(), street:str(x.street), tasks,
+        date:str(x.date), repeat:str(x.repeat)||"Einmalig", notes:strArr(x.notes), hw:strArr(x.hw), helper:str(x.helper),
+        status:["offen","vergeben","erledigt"].includes(x.status)?x.status:"offen",
+        hours:Number.isFinite(hours)&&hours>0&&hours<=24?hours:0, doneDate:isoDate(x.doneDate)?x.doneDate:""
+      }));
+    });
+    (Array.isArray(d.helpers) ? d.helpers : []).forEach(h=>{
+      if(!isObj(h) || !str(h.name).trim()){ out.dropped++; return; }
+      out.helpers.push(Object.assign({}, h, {
+        id:uniq(h.id,"h"), name:str(h.name).trim(), street:str(h.street), tasks:strArr(h.tasks), days:strArr(h.days),
+        exp:strArr(h.exp), hw:strArr(h.hw), mob:strArr(h.mob), fz:isoDate(h.fz)?h.fz:"", nda:h.nda===true, consent:h.consent===true
+      }));
+    });
+    if(isObj(d.checks)) for(const k in d.checks){ if(Array.isArray(d.checks[k])) out.checks[k] = d.checks[k].filter(Number.isInteger); }
+    return out;
+  }
+  function load(){
+    let raw = null;
+    try{ raw = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+    state = normalize(raw) || normalize(JSON.parse(JSON.stringify(DEFAULT)));
+    delete state.dropped;
+    if(!state.lists.tasks.includes("Kleine Handwerksarbeiten")) state.lists.tasks.push("Kleine Handwerksarbeiten");
+    const gh="Bei Handwerk: nur kleine Arbeiten, Material klären, Vermieter fragen";
+    if(!state.lists.guideHs.includes(gh)) state.lists.guideHs.push(gh);
+  }
+  function save(){
+    const warn = document.getElementById("save-warn");
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); if(warn) warn.hidden = true; return true; }
+    catch(e){ if(warn) warn.hidden = false; return false; }
+  }
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+  const fmtDate = d => { if(!d) return ""; const [y,m,dd] = d.split("-"); return dd && m ? `${dd}.${m}.` : d; };
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }; /* lokales Datum, nicht UTC */
+  const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+  /* Chips und Selects */
+  function chips(el, name, items, selected=[]){
+    el.innerHTML = items.map((t,i)=>`<label><input type="checkbox" name="${name}" value="${esc(t)}" ${selected.includes(t)?"checked":""}> ${esc(t)}</label>`).join("");
+  }
+  function options(el, items, placeholder){
+    el.innerHTML = (placeholder?`<option value="">${esc(placeholder)}</option>`:"") + items.map(t=>`<option>${esc(t)}</option>`).join("");
+  }
+  function guide(el, key){
+    const done = state.checks[key] || [];
+    el.innerHTML = state.lists[key].map((t,i)=>`<li><input type="checkbox" id="${key}-${i}" data-key="${key}" data-i="${i}" ${done.includes(i)?"checked":""}><label for="${key}-${i}" style="margin:0;font-weight:400">${esc(t)}</label></li>`).join("");
+  }
+  document.addEventListener("change", e=>{
+    const k = e.target.dataset && e.target.dataset.key;
+    if(k && e.target.type==="checkbox"){
+      const i = Number(e.target.dataset.i); const arr = new Set(state.checks[k]||[]);
+      e.target.checked ? arr.add(i) : arr.delete(i); state.checks[k]=[...arr]; save();
+    }
+  });
+
+  function renderForms(){
+    options($("#hs-street"), state.lists.streets, "Bitte wählen");
+    options($("#hs-via"), state.lists.via);
+    options($("#hs-repeat"), pick("auswahl","haeufigkeit"));
+    options($("#hs-hw-mat"), pick("auswahl","material"), "Bitte wählen");
+    options($("#hs-floor"), pick("auswahl","etage"), "Bitte wählen");
+    options($("#hs-lift"), pick("auswahl","aufzug"), "Bitte wählen");
+    options($("#hs-billing"), pick("auswahl","abrechnung"));
+    options($("#he-job"), pick("auswahl","beruf"), "Bitte wählen");
+    options($("#he-freq"), pick("auswahl","einsaetzeProMonat"), "Bitte wählen");
+    options($("#he-hw-level"), pick("auswahl","handwerkErfahrung"), "Keine Handwerksarbeiten");
+    options($("#he-fz-status"), pick("auswahl","fzStand"));
+    options($("#he-fz-fee"), pick("auswahl","fzGebuehr"));
+    options($("#he-tax"), pick("auswahl","steuer"));
+    options($("#he-comp"), pick("auswahl","entschaedigung"));
+    options($("#he-contact"), pick("auswahl","kontaktweg"));
+    options($("#he-meet-ok"), pick("auswahl","treffenTeilnahme"));
+    chips($("#hs-tasks"), "hs-task", state.lists.tasks);
+    chips($("#hs-notes"), "hs-note", state.lists.notes);
+    options($("#he-street"), state.lists.streets, "Bitte wählen");
+    chips($("#he-days"), "he-day", state.lists.days);
+    chips($("#he-tasks"), "he-task", state.lists.tasks);
+    chips($("#he-exp"), "he-exp", state.lists.exp);
+    chips($("#he-hw"), "he-hw", state.lists.hw);
+    chips($("#hs-hw"), "hs-hw", state.lists.hw);
+    chips($("#he-mob"), "he-mob", state.lists.mob);
+    guide($("#guide-hs"), "guideHs");
+  }
+  const checked = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i=>i.value);
+
+  /* Übersicht */
+  function renderOverview(){
+    const r = state.requests;
+    const offen = r.filter(x=>x.status==="offen").length;
+    const verg = r.filter(x=>x.status==="vergeben").length;
+    const erl = r.filter(x=>x.status==="erledigt").length;
+    $("#stats").innerHTML = `
+      <div class="stat gold"><b>${offen}</b><span>offene Anfragen</span></div>
+      <div class="stat"><b>${verg}</b><span>an Helfende vergeben</span></div>
+      <div class="stat"><b>${erl}</b><span>erledigt</span></div>
+      <div class="stat"><b>${state.helpers.length}</b><span>aktive Helfende</span></div>`;
+    const rows = [...r].sort((a,b)=>b.in.localeCompare(a.in));
+    $("#overview-rows").innerHTML = rows.length ? rows.map(x=>`<tr>
+      <td>${esc(fmtDate(x.in))}</td><td>${esc(x.tasks.join(", "))}</td><td>${esc(x.street)}</td><td>${esc(x.date)}</td>
+      <td><span class="pill ${esc(x.status)}">${x.status==="offen"?"Offen":x.status==="vergeben"?"Vergeben":"Erledigt"}</span>${x.helper?`<br><span style="font-size:.88rem;color:var(--muted)">${esc(x.helper)}</span>`:""}</td></tr>`).join("")
+      : `<tr><td colspan="5">Noch keine Anfragen. Unter „Erstkontakt Hilfesuchende“ die erste aufnehmen.</td></tr>`;
+  }
+
+  /* Helfende-Liste */
+  function renderHelpers(){
+    const row=(k,v)=> v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : "";
+    const yes=b=> b ? "ja" : "nein";
+    $("#helper-list").innerHTML = state.helpers.length ? state.helpers.map(h=>{
+      const open=[]; if(!h.fz) open.push("Führungszeugnis"); if(!h.nda) open.push("Verschwiegenheit"); if(!h.consent) open.push("Einwilligung");
+      return `<li class="kartei" style="display:block">
+      <details><summary>${esc(h.name)}${open.length?` <span class="pill offen">offen: ${esc(open.join(", "))}</span>`:` <span class="pill erledigt">vollständig</span>`}</summary>
+      <dl>
+        ${row("Gespräch",[h.talk&&fmtDate(h.talk),h.by].filter(Boolean).join(", "))}
+        ${row("Wohnt bei",h.street)}${row("Beruflich",[h.job,h.jobNote].filter(Boolean).join(", "))}${row("Motivation",h.motiv)}${row("Erfahrung",(h.exp||[]).join(", "))}${row("Sprachen",h.lang)}
+        ${row("Zeitfenster",(h.days||[]).join(", "))}${row("Tätigkeiten",(h.tasks||[]).join(", "))}${row("Häufigkeit",h.freq)}
+        ${row("Unterwegs",(h.mob||[]).join(", "))}${row("Nicht übernehmen",h.no)}
+        ${row("Handwerk",[h.hwLevel,h.hwTrade,(h.hw||[]).join(", "),h.hwTools?"eigenes Werkzeug":""].filter(Boolean).join(", "))}
+        ${row("Führungszeugnis",[h.fzStatus,h.fzFee,h.fz&&fmtDate(h.fz),h.fzBy].filter(Boolean).join(", "))}
+        ${row("Versicherung erklärt",h.ins!==undefined?yes(h.ins):"")}${row("Kosten erklärt",h.bill!==undefined?yes(h.bill):"")}${row("Aufwandsentschädigung",h.comp)}${row("Steuervorteil",h.tax)}
+        ${row("Erste Hilfe",h.eh!==undefined?(h.eh?"Kurs vorhanden":h.ehWant?"möchte Kurs":"kein Kurs"):"")}
+        ${row("Verschwiegenheit",h.nda!==undefined?(h.nda?"unterschrieben "+(h.ndaDate?fmtDate(h.ndaDate):""):"fehlt"):"")}
+        ${row("Kontaktweg",h.contact)}${row("Helfendentreffen",[h.meet,h.meetOk].filter(Boolean).join(", "))}${row("Nächster Schritt",h.next)}
+      </dl>
+      <button class="btn danger small" type="button" data-del-helper="${esc(h.id)}">Aus Kartei entfernen</button></details></li>`;
+    }).join("") : `<li>Noch niemand in der Kartei. Nach dem ersten Kennenlerngespräch das Formular ausfüllen.</li>`;
+  }
+
+  /* Weitergabe */
+  function shareText(x){
+    return `Neue Anfrage – ${cfg.titel}:\n${x.tasks.join(", ")} – Bereich ${x.street}\nWann: ${x.date||"nach Absprache"} (${x.repeat})${x.floor?`\nWohnung: ${x.floor}${x.lift?", "+x.lift:""}`:""}${x.hw&&x.hw.length?`\nHandwerk: ${x.hw.join(", ")}${x.hwWhat?" – "+x.hwWhat:""}${x.hwMat?` (Material: ${x.hwMat})`:""}`:""}${x.notes.length?`\nGut zu wissen: ${x.notes.join(", ")}`:""}\nWer kann? Bitte bei der Koordination melden.`;
+  }
+  function matches(x){
+    return state.helpers.filter(h => h.fz && h.nda && h.consent && x.tasks.some(t=>h.tasks.includes(t)) && (!(x.hw&&x.hw.length) || (h.hw||[]).some(t=>x.hw.includes(t)))).map(h=>{
+      const dayHit = h.days.some(d => (x.date||"").toLowerCase().includes(d.toLowerCase()));
+      return {h, dayHit};
+    }).sort((a,b)=>b.dayHit-a.dayHit);
+  }
+  function renderHandoff(){
+    const list = [...state.requests].sort((a,b)=>({offen:0,vergeben:1,erledigt:2}[a.status]-{offen:0,vergeben:1,erledigt:2}[b.status]) || b.in.localeCompare(a.in));
+    $("#handoff").innerHTML = list.length ? list.map(x=>{
+      const m = matches(x);
+      const helperOpts = state.helpers.map(h=>`<option ${x.helper===h.name?"selected":""}>${esc(h.name)}</option>`).join("");
+      return `<article class="card ${esc(x.status)}">
+        <header><h3>${esc(x.tasks.join(", "))}</h3><span class="pill ${esc(x.status)}">${x.status==="offen"?"Offen":x.status==="vergeben"?"Vergeben":"Erledigt"}</span></header>
+        <p class="meta">${esc(x.street)} · ${esc(x.date||"Termin offen")} · ${esc(x.repeat)} · aufgenommen am ${esc(fmtDate(x.in))}</p>
+        <div class="share" id="share-${esc(x.id)}">${esc(shareText(x))}</div>
+        <p class="match">${m.length ? "Passende Helfende: " + m.map(o=>esc(o.h.name)+(o.dayHit?" (Zeit passt)":"")).join(", ") : "Noch keine passenden Helfenden (Voraussetzung: Führungszeugnis eingesehen, Verschwiegenheitserklärung und Einwilligung liegen vor)."}</p>
+        <div class="row">
+          <button class="btn gold small" type="button" data-copy="${esc(x.id)}">Text kopieren</button>
+          <label style="margin:0;font-weight:400" class="inline">Zugesagt hat
+            <select data-assign="${esc(x.id)}" style="width:auto"><option value="">niemand</option>${helperOpts}</select></label>
+          ${x.status!=="erledigt"?`<button class="btn ghost small" type="button" data-done="${esc(x.id)}">Als erledigt markieren</button>`:""}
+          <button class="btn danger small" type="button" data-del-req="${esc(x.id)}">Löschen</button>
+        </div></article>`;
+    }).join("") : `<p>Keine Anfragen zum Weitergeben. Nehmen Sie zuerst eine Anfrage auf.</p>`;
+  }
+
+  /* Listen bearbeiten */
+  function renderLists(){
+    $("#lists").innerHTML = Object.keys(LISTS_META).map(k=>`<section class="listbox">
+      <h3>${esc(LISTS_META[k].title)}</h3><p>${esc(LISTS_META[k].hint)}</p>
+      <ul class="edit-list">${state.lists[k].map((t,i)=>`<li><input type="text" value="${esc(t)}" data-list="${k}" data-i="${i}" aria-label="${esc(LISTS_META[k].title)} Eintrag ${i+1}"><button class="icon-btn" type="button" title="Eintrag entfernen" aria-label="Eintrag entfernen" data-rm="${k}" data-i="${i}">×</button></li>`).join("")}</ul>
+      <div class="row" style="margin-top:0"><button class="btn ghost small" type="button" data-add="${k}">Eintrag hinzufügen</button></div>
+    </section>`).join("");
+  }
+
+  /* Einsatznachweis */
+  const HW_TASK = "Kleine Handwerksarbeiten";
+  const nwTasks = x => x.tasks.filter(t=>t!==HW_TASK);
+  function renderNachweis(){
+    const done = state.requests.filter(x=>x.status==="erledigt" && x.hours>0 && x.doneDate && nwTasks(x).length);
+    const mEl = $("#nw-month"), pEl = $("#nw-person");
+    if(!mEl.value){
+      const latest = done.map(x=>x.doneDate).sort().pop();
+      mEl.value = (latest || today()).slice(0,7);
+    }
+    const names = [...new Set(done.map(x=>x.name))].sort((a,b)=>a.localeCompare(b,"de"));
+    const cur = pEl.value; options(pEl, names, "Bitte wählen"); if(names.includes(cur)) pEl.value = cur; else if(names.length===1) pEl.value = names[0];
+    const out = $("#nw-out");
+    if(!pEl.value){ out.innerHTML = `<p class="lead">${names.length ? "Bitte eine hilfesuchende Person wählen." : "Noch keine erledigten Einsätze mit Stunden. Beim Markieren als erledigt werden die Stunden abgefragt."}</p>`; return; }
+    const rows = done.filter(x=>x.name===pEl.value && x.doneDate.slice(0,7)===mEl.value).sort((a,b)=>a.doneDate.localeCompare(b.doneDate));
+    const total = rows.reduce((s,x)=>s+x.hours,0);
+    const fmtH = h => h.toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:2});
+    const [yy,mm] = mEl.value.split("-");
+    const monthName = new Date(Number(yy), Number(mm)-1, 1).toLocaleDateString("de-DE",{month:"long",year:"numeric"});
+    out.innerHTML = `<div class="nw-sheet">
+      <h3>Einsatznachweis ${esc(monthName)}</h3>
+      <p class="meta">${esc(cfg.verein)} · Hilfesuchende Person: ${esc(pEl.value)}</p>
+      <div class="table-wrap"><table style="min-width:24rem"><thead><tr><th>Datum</th><th>Tätigkeit</th><th class="num-r">Stunden</th></tr></thead><tbody>
+      ${rows.length ? rows.map(x=>`<tr><td>${esc(x.doneDate.split("-").reverse().join("."))}</td><td>${esc(nwTasks(x).join(", "))}</td><td class="num-r">${esc(fmtH(x.hours))}</td></tr>`).join("") : `<tr><td colspan="3">Keine Einsätze in diesem Monat.</td></tr>`}
+      </tbody><tfoot><tr><th colspan="2">Summe</th><th class="num-r">${esc(fmtH(total))}</th></tr></tfoot></table></div>
+      <div class="nw-sign"><div>Datum, Unterschrift Koordination</div><div>Datum, Unterschrift hilfesuchende Person</div></div>
+    </div>`;
+  }
+
+  function renderAll(){ renderForms(); renderOverview(); renderHelpers(); renderHandoff(); renderNachweis(); renderLists(); }
+
+  /* Ereignisse */
+  $("#form-hs").addEventListener("submit", e=>{
+    e.preventDefault();
+    const tasks = checked("hs-task");
+    if(checked("hs-hw").length && !tasks.includes("Kleine Handwerksarbeiten")) tasks.push("Kleine Handwerksarbeiten");
+    if(!tasks.length){ toast("Bitte mindestens eine Tätigkeit wählen."); return; }
+    state.requests.push({id:uid("r"),in:today(),name:$("#hs-name").value.trim(),street:$("#hs-street").value,house:$("#hs-house").value.trim(),bell:$("#hs-bell").value.trim(),by:$("#hs-by").value.trim(),phone:$("#hs-phone").value.trim(),via:$("#hs-via").value,tasks,date:$("#hs-date").value.trim(),repeat:$("#hs-repeat").value,notes:checked("hs-note"),floor:$("#hs-floor").value,lift:$("#hs-lift").value,hw:checked("hs-hw"),hwWhat:$("#hs-hw-what").value.trim(),hwMat:$("#hs-hw-mat").value,hwLandlord:$("#hs-hw-landlord").checked,free:$("#hs-free").value.trim(),consent:$("#hs-consent").checked,billing:$("#hs-billing").value,status:"offen",helper:""});
+    save(); e.target.reset(); state.checks.guideHs=[]; save(); renderAll(); toast("Anfrage gespeichert. Sie steht jetzt unter „Weitergabe an Helfende“.");
+  });
+  $("#form-he").addEventListener("submit", e=>{
+    e.preventDefault();
+    const v = id => $(id).value.trim(), c = id => $(id).checked;
+    const fzStatus = v("#he-fz-status");
+    if(fzStatus.startsWith("Eingesehen") && !v("#he-fz")){ toast("Bitte das Datum der Einsichtnahme eintragen."); $("#he-fz").focus(); return; }
+    state.helpers.push({id:uid("h"),name:v("#he-name"),street:v("#he-street"),phone:v("#he-phone"),by:v("#he-by"),job:v("#he-job"),jobNote:v("#he-job-note"),tax:v("#he-tax"),talk:today(),
+      motiv:v("#he-motiv"),exp:checked("he-exp"),lang:v("#he-lang"),
+      days:checked("he-day"),tasks:checked("he-task"),freq:v("#he-freq"),mob:checked("he-mob"),no:v("#he-no"),car:checked("he-mob").includes("Eigenes Auto"),
+      fzStatus,fzFee:v("#he-fz-fee"),hwLevel:v("#he-hw-level"),hw:checked("he-hw"),hwTrade:v("#he-hw-trade"),hwTools:c("#he-hw-tools"),hwLimits:c("#he-hw-limits"),fz:fzStatus.startsWith("Eingesehen")?v("#he-fz"):"",fzBy:v("#he-fz-by"),
+      ins:c("#he-ins"),bill:c("#he-bill"),comp:v("#he-comp"),fahrt:c("#he-fahrt"),eh:c("#he-eh"),ehWant:c("#he-eh-want"),
+      nda:c("#he-nda"),ndaDate:v("#he-nda-date"),consent:c("#he-consent"),contact:v("#he-contact"),
+      meet:v("#he-meet"),meetOk:v("#he-meet-ok"),next:v("#he-next")});
+    save(); e.target.reset(); save(); renderAll(); toast("In die Kartei aufgenommen.");
+  });
+  /* Stundenabfrage als barrierefreier Dialog (statt prompt). Ergebnis: Zahl, 0 (ohne Stunden) oder null (abgebrochen) */
+  function parseHours(txt){
+    const t = txt.trim().replace(",",".");
+    if(!/^\d+(\.\d{1,2})?$/.test(t)) return NaN;
+    const h = Number(t); return h>0 && h<=24 ? h : NaN;
+  }
+  function askHours(){
+    const dlg = $("#dlg-hours"), inp = $("#dlg-hours-in"), err = $("#dlg-hours-err"), form = $("#dlg-hours-form");
+    if(!dlg.showModal){ const v = prompt("Wie viele Stunden hat der Einsatz gedauert? (z. B. 2,5; leer = ohne Stunden)",""); if(v===null) return Promise.resolve(null); if(!v.trim()) return Promise.resolve(0); const h=parseHours(v); return Promise.resolve(Number.isNaN(h)?0:h); }
+    inp.value = ""; err.textContent = ""; inp.removeAttribute("aria-invalid");
+    return new Promise(resolve=>{
+      const opener = document.activeElement;
+      let result = null;
+      const finish = () => { dlg.removeEventListener("close", finish); form.removeEventListener("submit", onSubmit); form.removeEventListener("click", onClick); if(opener && opener.focus && document.contains(opener)) opener.focus(); resolve(result); };
+      const onSubmit = ev => {
+        const h = parseHours(inp.value);
+        if(Number.isNaN(h)){ ev.preventDefault(); err.textContent = "Bitte eine Zahl zwischen 0,01 und 24 eingeben, z. B. 2,5."; inp.setAttribute("aria-invalid","true"); inp.focus(); return; }
+        result = h;
+      };
+      const onClick = ev => {
+        const b = ev.target.closest("button[type=button]"); if(!b) return;
+        result = b.value === "none" ? 0 : null; dlg.close();
+      };
+      dlg.addEventListener("close", finish); form.addEventListener("submit", onSubmit); form.addEventListener("click", onClick);
+      dlg.showModal(); inp.focus();
+    });
+  }
+  document.addEventListener("click", async e=>{
+    const t = e.target.closest("button"); if(!t) return;
+    if(t.dataset.copy){
+      const txt = $("#share-"+t.dataset.copy).textContent;
+      try{ await navigator.clipboard.writeText(txt); toast("Text kopiert."); }
+      catch(err){ const r=document.createRange(); r.selectNodeContents($("#share-"+t.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Text markiert – jetzt kopieren."); }
+    }
+    if(t.dataset.done){
+      const x=state.requests.find(r=>r.id===t.dataset.done); if(!x) return;
+      const h = await askHours();
+      if(h === null) return;
+      x.status="erledigt"; x.doneDate=today(); x.hours=h;
+      save(); renderAll(); toast(x.hours?"Als erledigt markiert, Stunden erfasst.":"Als erledigt markiert, ohne Stunden.");
+    }
+    if(t.dataset.delReq){ if(confirm("Diese Anfrage löschen?")){ state.requests=state.requests.filter(r=>r.id!==t.dataset.delReq); save(); renderAll(); toast("Anfrage gelöscht."); } }
+    if(t.dataset.delHelper){ if(confirm("Diese Person aus der Liste entfernen?")){ state.helpers=state.helpers.filter(h=>h.id!==t.dataset.delHelper); save(); renderAll(); toast("Helfende entfernt."); } }
+    if(t.dataset.add){ state.lists[t.dataset.add].push("Neuer Eintrag"); save(); renderAll(); const ins=document.querySelectorAll(`input[data-list="${t.dataset.add}"]`); const last=ins[ins.length-1]; if(last){last.focus(); last.select();} }
+    if(t.dataset.rm){ state.lists[t.dataset.rm].splice(Number(t.dataset.i),1); state.checks[t.dataset.rm]=[]; save(); renderAll(); toast("Eintrag entfernt."); }
+  });
+  document.addEventListener("change", e=>{
+    if(e.target.dataset && e.target.dataset.assign){
+      const x=state.requests.find(r=>r.id===e.target.dataset.assign); if(!x) return;
+      x.helper=e.target.value; if(x.status!=="erledigt") x.status = x.helper ? "vergeben" : "offen";
+      save(); renderAll(); toast(x.helper ? `Vergeben an ${x.helper}.` : "Wieder offen.");
+    }
+    if(e.target.dataset && e.target.dataset.list){
+      const v=e.target.value.trim(); if(!v) return;
+      state.lists[e.target.dataset.list][Number(e.target.dataset.i)] = v; save(); renderForms(); toast("Liste gespeichert.");
+    }
+  });
+  $("#btn-export").addEventListener("click", ()=>{
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="nachbarschaftshilfe-preungesheim.json"; a.click();
+    toast("Export gestartet.");
+  });
+  $("#file-import").addEventListener("change", e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const rd=new FileReader(); rd.onload=()=>{ let n = null; try{ n = normalize(JSON.parse(rd.result)); }catch(err){}
+      if(!n){ toast("Import fehlgeschlagen: Datei ist kein gültiger Export. Die bisherigen Daten sind unverändert."); return; }
+      if(!confirm(`Import ersetzt alle aktuellen Daten: ${n.requests.length} Anfragen, ${n.helpers.length} Helfende.${n.dropped?`\n${n.dropped} unvollständige Einträge werden übersprungen.`:""}\nFortfahren?`)) return;
+      const dropped = n.dropped; delete n.dropped; state = n; save(); renderAll(); toast(dropped ? `Importiert, ${dropped} unvollständige Einträge übersprungen.` : "Daten importiert."); }; rd.readAsText(f); e.target.value="";
+  });
+  $("#btn-reset").addEventListener("click", ()=>{
+    if(confirm("Alle Einträge löschen und Beispieldaten wiederherstellen?")){ state=JSON.parse(JSON.stringify(DEFAULT)); save(); renderAll(); toast("Beispieldaten wiederhergestellt."); }
+  });
+
+  /* Führungszeugnis: Datum ist Pflicht, sobald der Stand „Eingesehen“ gewählt ist */
+  const syncFz = () => { const need = $("#he-fz-status").value.startsWith("Eingesehen"); $("#he-fz").required = need; };
+  $("#he-fz-status").addEventListener("change", syncFz);
+  $("#form-he").addEventListener("reset", ()=>setTimeout(syncFz,0));
+  $("#nw-month").addEventListener("change", renderNachweis);
+  $("#nw-person").addEventListener("change", renderNachweis);
+  $("#btn-nw-print").addEventListener("click", ()=>window.print());
+
+  /* Straßenliste aus CSV: strasse;stadtteil;stadtbezirk */
+  function parseStreets(text){
+    const lines = text.replace(/^﻿/, "").split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+    if(lines.length && /^"?stra(ß|ss)e"?\s*;/i.test(lines[0])) lines.shift();
+    const set = new Set();
+    for(const l of lines){
+      const c = l.split(";").map(s=>s.trim().replace(/^"|"$/g,""));
+      if(!c[0]) continue;
+      if(c[1] && c[1].toLowerCase()!==cfg.stadtteil.toLowerCase()) continue;
+      set.add(c[0]);
+    }
+    return [...set].sort((a,b)=>a.localeCompare(b,"de"));
+  }
+  $("#file-streets").addEventListener("change", e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const list=parseStreets(String(rd.result));
+      if(!list.length){ toast("Keine Straßen für "+cfg.stadtteil+" gefunden. Format: strasse;stadtteil;stadtbezirk"); }
+      else if(confirm(`${list.length} Straßen für ${cfg.stadtteil} übernehmen und die bisherige Liste ersetzen?`)){ state.lists.streets=list; save(); renderAll(); toast(list.length+" Straßen übernommen."); }
+      e.target.value="";
+    };
+    rd.readAsText(f);
+  });
+
+  /* Navigation über #Anker */
+  const VIEWS=["uebersicht","hilfesuchende","helfende","weitergabe","nachweis","listen"];
+  function route(){
+    const h=location.hash.replace("#",""); const v=VIEWS.includes(h)?h:"uebersicht";
+    VIEWS.forEach(n=>document.getElementById("view-"+n).classList.toggle("active",n===v));
+    document.querySelectorAll(".tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  }
+  window.addEventListener("hashchange", route);
+
+  load(); applyConfig(); renderAll(); route();
+  if(location.protocol.startsWith("http")){
+    fetch("config.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({}))
+      .then(c=>{
+        cfg=Object.assign({},CONFIG_DEFAULT,c); applyConfig();
+        let fresh = false; try{ fresh = localStorage.getItem(KEY)===null; }catch(e){}
+        if(fresh && c.listen){ /* erster Start: Listen aus der Konfiguration übernehmen, spätere Änderungen in „Listen bearbeiten“ bleiben erhalten */
+          DEFAULT.lists = Object.assign({}, DEFAULT.lists, clone(c.listen)); state = normalize(clone(DEFAULT)); delete state.dropped;
+        }
+        if(document.activeElement && document.activeElement.closest && document.activeElement.closest("form")) renderLists(); else renderAll();
+      });
+  }
+})();
+</script>
+</body>
+</html>
